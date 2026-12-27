@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff8ec7"/>
+      <stop offset="55%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="mochi" x1="20" y1="24" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffe6f4"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="34" fill="url(#bg)"/>
+  <ellipse cx="64" cy="70" rx="44" ry="37" fill="url(#mochi)" stroke="#5b2c6f" stroke-width="4"/>
+  <!-- Squished rosy cheeks -->
+  <ellipse cx="32" cy="76" rx="13" ry="9" fill="#ff7eb6" opacity="0.72"/>
+  <ellipse cx="96" cy="76" rx="13" ry="9" fill="#ff7eb6" opacity="0.72"/>
+  <!-- Sparkling eyes -->
+  <ellipse cx="47" cy="60" rx="5.5" ry="7" fill="#3b1d54"/>
+  <circle cx="45" cy="57" r="2.2" fill="#fff"/>
+  <ellipse cx="81" cy="60" rx="5.5" ry="7" fill="#3b1d54"/>
+  <circle cx="79" cy="57" r="2.2" fill="#fff"/>
+  <!-- Cute w mouth -->
+  <path d="M55 72 Q59.5 78 64 72 Q68.5 78 73 72" stroke="#5b2c6f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Top jelly highlight -->
+  <ellipse cx="48" cy="43" rx="11" ry="4.5" transform="rotate(-14 48 43)" fill="#ffffff" opacity="0.9"/>
+  <!-- Sparkles -->
+  <path d="M102 28 L104.5 34.5 L111 37 L104.5 39.5 L102 46 L99.5 39.5 L93 37 L99.5 34.5 Z" fill="#fef08a"/>
+  <circle cx="25" cy="30" r="4" fill="#fde68a"/>
+</svg>

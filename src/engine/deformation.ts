@@ -1,5 +1,6 @@
 import { LoadedImage, PhysicsParams, SpringState } from '../types';
 import { getEffectiveDisplacement } from './springPhysics';
+import { drawMeshGL } from './glMesh';
 
 export interface MaskSampler {
   width: number;
@@ -152,7 +153,9 @@ export function renderDeformedImage(
     }
   }
 
-  // Draw textured triangle mesh
+  if (drawMeshGL(ctx, image.canvas, vertsX, vertsY, cols, rows)) return;
+
+  // Cadangan tanpa WebGL: draw textured triangle mesh
   const srcStepX = srcW / cols;
   const srcStepY = srcH / rows;
   const img = image.canvas;

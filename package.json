@@ -10,10 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@capacitor/android": "^9.2.1",
-    "@capacitor/core": "^9.2.1",
-    "@capacitor/filesystem": "^9.0.0",
-    "@capacitor/share": "^9.0.3",
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/filesystem": "^8.1.7",
+    "@capacitor/share": "^8.0.4",
     "gifenc": "^1.0.3",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",

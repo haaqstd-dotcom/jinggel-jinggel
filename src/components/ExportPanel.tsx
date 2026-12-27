@@ -77,7 +77,7 @@ export function ExportPanel({
           fps: recordingResult.fps,
           onProgress: (p) => setProgress(p),
         });
-        triggerBlobDownload(gifBlob, `jinggel-jinggel-${Date.now()}.gif`);
+        await triggerBlobDownload(gifBlob, `jinggel-jinggel-${Date.now()}.gif`);
         const sizeKb = Math.round(gifBlob.size / 1024);
         setStatusMsg({
           kind: 'ok',
@@ -99,7 +99,7 @@ export function ExportPanel({
       }
 
       const ext = recordingResult.videoMimeType?.includes('mp4') ? 'mp4' : 'webm';
-      triggerBlobDownload(recordingResult.videoBlob, `jinggel-jinggel-${Date.now()}.${ext}`);
+      await triggerBlobDownload(recordingResult.videoBlob, `jinggel-jinggel-${Date.now()}.${ext}`);
       setProgress(100);
       setStatusMsg({
         kind: 'ok',

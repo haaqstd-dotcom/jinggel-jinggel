@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { Directory, Filesystem } from '@capacitor/filesystem';
-import { Share } from '@capacitor/share';
+import { Media } from '@capacitor-community/media';
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { AspectRatio } from '../types';
 
@@ -123,12 +123,9 @@ export function fitCanvasIntoFrame(
   return out;
 }
 
-export function triggerBlobDownload(blob: Blob, filename: string): void {
+export async function triggerBlobDownload(blob: Blob, filename: string): Promise<void> {
   if (Capacitor.isNativePlatform()) {
-    shareNative(blob, filename).catch((err) => {
-      // Menutup menu bagikan bukan kesalahan
-      if (!/cancel/i.test(String(err?.message))) alert('Gagal menyimpan file: ' + err?.message);
-    });
+    await saveToGallery(blob, filename);
     return;
   }
   const url = URL.createObjectURL(blob);
@@ -160,7 +157,7 @@ export async function exportCanvasAsPng(
   if (!blob) {
     throw new Error('Gagal membuat file PNG.');
   }
-  triggerBlobDownload(blob, filename);
+  await triggerBlobDownload(blob, filename);
 }
 
 /**
@@ -254,14 +251,27 @@ export async function exportPngSequence(
   return selected.length;
 }
 
-// Di APK, unduhan browser tidak jalan: tulis file lalu buka menu Bagikan/Simpan.
-async function shareNative(blob: Blob, filename: string): Promise<void> {
+// Di APK, unduhan browser tidak jalan: simpan ke album "jinggel" di galeri.
+async function saveToGallery(blob: Blob, filename: string): Promise<void> {
   const data = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result).split(',')[1]);
+    reader.onload = () => {
+      // Tipe video bisa memuat koma (codecs=a,b), jadi potong di penanda base64
+      const url = String(reader.result);
+      resolve(url.slice(url.indexOf('base64,') + 7));
+    };
     reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(blob);
   });
   const { uri } = await Filesystem.writeFile({ path: filename, data, directory: Directory.Cache });
-  await Share.share({ title: filename, files: [uri] });
+  const { path: root } = await Media.getAlbumsPath();
+  await Media.createAlbum({ name: 'jinggel' }).catch(() => {}); // sudah ada = tidak masalah
+  const options = {
+    path: uri,
+    albumIdentifier: `${root}/jinggel`,
+    fileName: filename.replace(/\.[^.]+$/, ''),
+  };
+  if (blob.type.startsWith('video/')) await Media.saveVideo(options);
+  else await Media.savePhoto(options);
+  await Filesystem.deleteFile({ path: filename, directory: Directory.Cache }).catch(() => {});
 }

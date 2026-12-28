@@ -9,6 +9,7 @@ function serviceWorker(): Plugin {
     generateBundle(_, bundle) {
       const files = [
         './', 'manifest.webmanifest', 'logo.svg', 'icon-192.png', 'icon-512.png',
+        'samples/mochi-cat-neraka.svg', 'samples/pastel-bunny-neraka.svg', 'samples/chibi-bear-neraka.svg',
         'samples/mochi-cat.svg', 'samples/pastel-bunny.svg', 'samples/chibi-bear.svg',
         ...Object.keys(bundle).filter((f) => f !== 'index.html'),
       ];

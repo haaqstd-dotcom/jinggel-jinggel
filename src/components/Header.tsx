@@ -1,4 +1,6 @@
-import { HelpCircle, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Sparkles } from './Deco';
+import { HelpCircle, Moon, Sun, RotateCcw, ShieldCheck, } from 'lucide-react';
 
 interface HeaderProps {
   hasImage: boolean;
@@ -6,7 +8,18 @@ interface HeaderProps {
   onOpenHelp: () => void;
 }
 
+function useTheme() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('tema', dark ? 'dark' : 'light'); } catch { /* abaikan */ }
+  }, [dark]);
+  return [dark, () => setDark((d) => !d)] as const;
+}
+
 export function Header({ hasImage, onResetAll, onOpenHelp }: HeaderProps) {
+  const [dark, toggleTheme] = useTheme();
+
   return (
     <header className="app-header">
       <div className="brand-group">
@@ -28,6 +41,15 @@ export function Header({ hasImage, onResetAll, onOpenHelp }: HeaderProps) {
           <ShieldCheck size={14} aria-hidden="true" />
           <span className="privacy-pill-text">100% Lokal &amp; Privat</span>
         </span>
+
+        <button
+          type="button"
+          className="header-btn"
+          onClick={toggleTheme}
+          aria-label={dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
+        >
+          {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+        </button>
 
         <button
           type="button"

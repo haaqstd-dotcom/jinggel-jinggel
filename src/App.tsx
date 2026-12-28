@@ -1,3 +1,4 @@
+import { Sparkles } from './components/Deco';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Download,
@@ -5,7 +6,6 @@ import {
   Keyboard,
   ShieldCheck,
   Sliders,
-  Sparkles,
   X,
 } from 'lucide-react';
 import {
@@ -333,7 +333,8 @@ export default function App() {
       setIsLoadingImage(true);
       setUploadError(null);
       try {
-        const loaded = await loadImageFromUrl(sample.url, sample.name);
+        const loaded = await loadImageFromUrl(
+          document.documentElement.dataset.theme === 'dark' ? sample.url.replace('.svg', '-neraka.svg') : sample.url, sample.name);
         applyLoadedImage(loaded, sample.defaultCheeks);
       } catch (err) {
         setUploadError(err instanceof Error ? err.message : 'Gagal memuat contoh karakter.');

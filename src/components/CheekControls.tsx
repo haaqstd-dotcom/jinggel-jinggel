@@ -1,4 +1,5 @@
-import { Sliders, Trash2, Sparkles, Plus, Zap } from 'lucide-react';
+import { Sparkles } from './Deco';
+import { Sliders, Trash2, Plus, Zap } from 'lucide-react';
 import { CheekPoint, PHYSICS_PRESETS, PhysicsParams, ToolMode } from '../types';
 
 interface CheekControlsProps {
@@ -53,7 +54,7 @@ function SliderRow({
         step={step}
         value={value}
         style={{
-          background: `linear-gradient(90deg, #ec4899 0%, #a855f7 ${pct}%, #efe4f7 ${pct}%)`,
+          background: `linear-gradient(90deg, var(--pink) 0%, var(--purple) ${pct}%, var(--border) ${pct}%)`,
         }}
         onChange={(e) => onChange(parseFloat(e.target.value))}
       />

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="catBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#8f1d0e"/>
+      <stop offset="55%" stop-color="#3d0806"/>
+      <stop offset="100%" stop-color="#120202"/>
+    </radialGradient>
+    <radialGradient id="catBody" cx="46%" cy="34%" r="66%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#fff3ec"/>
+      <stop offset="100%" stop-color="#f8d8cb"/>
+    </radialGradient>
+    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff6fae" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="#ff99c8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ff99c8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="earInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb3d5"/>
+      <stop offset="100%" stop-color="#ff8ec2"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b4f8c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8b4f8c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft pastel backdrop -->
+  <rect width="800" height="800" fill="url(#catBg)"/>
+<g transform="translate(125 150) scale(1.5)" opacity="1"><path d="M0-30C-20-30-32-16-32 1c0 11 6 18 13 22v11h38V23c7-4 13-11 13-22C32-16 20-30 0-30Z" fill="#f3e9dc"/><circle cx="-13" cy="0" r="9" fill="#2a0505"/><circle cx="13" cy="0" r="9" fill="#2a0505"/><path d="M0 9l-5 10h10ZM-8 24v10M0 24v10M8 24v10" fill="#2a0505" stroke="#2a0505" stroke-width="3"/></g><g transform="translate(680 185) scale(1.1)" opacity="1"><path d="M0-30C-20-30-32-16-32 1c0 11 6 18 13 22v11h38V23c7-4 13-11 13-22C32-16 20-30 0-30Z" fill="#f3e9dc"/><circle cx="-13" cy="0" r="9" fill="#2a0505"/><circle cx="13" cy="0" r="9" fill="#2a0505"/><path d="M0 9l-5 10h10ZM-8 24v10M0 24v10M8 24v10" fill="#2a0505" stroke="#2a0505" stroke-width="3"/></g><g transform="translate(690 640) scale(1.6)" opacity="0.8"><path d="M0-30C-20-30-32-16-32 1c0 11 6 18 13 22v11h38V23c7-4 13-11 13-22C32-16 20-30 0-30Z" fill="#f3e9dc"/><circle cx="-13" cy="0" r="9" fill="#2a0505"/><circle cx="13" cy="0" r="9" fill="#2a0505"/><path d="M0 9l-5 10h10ZM-8 24v10M0 24v10M8 24v10" fill="#2a0505" stroke="#2a0505" stroke-width="3"/></g><g transform="translate(110 615) scale(1.1)" opacity="0.8"><path d="M0-30C-20-30-32-16-32 1c0 11 6 18 13 22v11h38V23c7-4 13-11 13-22C32-16 20-30 0-30Z" fill="#f3e9dc"/><circle cx="-13" cy="0" r="9" fill="#2a0505"/><circle cx="13" cy="0" r="9" fill="#2a0505"/><path d="M0 9l-5 10h10ZM-8 24v10M0 24v10M8 24v10" fill="#2a0505" stroke="#2a0505" stroke-width="3"/></g>
+<!-- Ground shadow -->
+  <ellipse cx="400" cy="655" rx="235" ry="38" fill="url(#shadow)"/>
+
+  <!-- Cat Ears -->
+  <g stroke="#59324e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M196 320 C175 215 190 148 228 148 C270 148 315 210 340 258 Z" fill="url(#catBody)"/>
+    <path d="M222 292 C210 226 220 185 240 185 C262 185 288 224 304 260 Z" fill="url(#earInner)" stroke="none"/>
+    <path d="M604 320 C625 215 610 148 572 148 C530 148 485 210 460 258 Z" fill="url(#catBody)"/>
+    <path d="M578 292 C590 226 580 185 560 185 C538 185 512 224 496 260 Z" fill="url(#earInner)" stroke="none"/>
+  </g>
+
+  <!-- Plump Mochi Body/Head -->
+  <path
+    d="M400 222 C545 222 668 308 672 456 C676 580 572 648 400 648 C228 648 124 580 128 456 C132 308 255 222 400 222 Z"
+    fill="url(#catBody)"
+    stroke="#59324e"
+    stroke-width="11"
+  />
+
+  <!-- Soft peach forehead stripes -->
+  <path d="M366 238 Q372 282 362 304" stroke="#f5b8a4" stroke-width="16" stroke-linecap="round" opacity="0.7"/>
+  <path d="M400 232 Q402 282 400 308" stroke="#f5b8a4" stroke-width="16" stroke-linecap="round" opacity="0.7"/>
+  <path d="M434 238 Q428 282 438 304" stroke="#f5b8a4" stroke-width="16" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Top glossy highlight -->
+  <ellipse cx="322" cy="306" rx="54" ry="20" transform="rotate(-18 322 306)" fill="#ffffff" opacity="0.75"/>
+
+  <!-- Big soft squishy cheek highlights -->
+  <ellipse cx="222" cy="482" rx="92" ry="72" fill="url(#cheekGrad)"/>
+  <ellipse cx="578" cy="482" rx="92" ry="72" fill="url(#cheekGrad)"/>
+
+  <!-- Blush dash accents -->
+  <path d="M188 476 L198 492" stroke="#ff7aa8" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M210 478 L220 494" stroke="#ff7aa8" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M580 478 L590 494" stroke="#ff7aa8" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M602 476 L612 492" stroke="#ff7aa8" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Whiskers -->
+  <g stroke="#8a5a75" stroke-width="6" stroke-linecap="round" opacity="0.75">
+    <path d="M150 448 L92 438"/>
+    <path d="M148 480 L84 486"/>
+    <path d="M650 448 L708 438"/>
+    <path d="M652 480 L716 486"/>
+  </g>
+
+  <!-- Big cute glossy eyes -->
+  <g>
+    <ellipse cx="316" cy="404" rx="28" ry="34" fill="#3b2038"/>
+    <circle cx="307" cy="390" r="11" fill="#ffffff"/>
+    <circle cx="326" cy="418" r="5" fill="#ffd9ec"/>
+    <ellipse cx="484" cy="404" rx="28" ry="34" fill="#3b2038"/>
+    <circle cx="475" cy="390" r="11" fill="#ffffff"/>
+    <circle cx="494" cy="418" r="5" fill="#ffd9ec"/>
+  </g>
+
+  <!-- Tiny nose & happy cat mouth -->
+  <ellipse cx="400" cy="444" rx="14" ry="10" fill="#ff8db8"/>
+  <path d="M362 468 Q380 498 400 468 Q420 498 438 468" stroke="#59324e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Little bell collar -->
+  <path d="M266 616 Q400 662 534 616" stroke="#c084fc" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M266 616 Q400 662 534 616" stroke="#59324e" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.25"/>
+  <circle cx="400" cy="656" r="24" fill="#fde047" stroke="#59324e" stroke-width="7"/>
+  <circle cx="400" cy="656" r="6" fill="#59324e"/>
+  <path d="M400 662 L400 676" stroke="#59324e" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Cute paws -->
+  <ellipse cx="290" cy="634" rx="46" ry="26" fill="#ffffff" stroke="#59324e" stroke-width="8"/>
+  <ellipse cx="510" cy="634" rx="46" ry="26" fill="#ffffff" stroke="#59324e" stroke-width="8"/>
+</svg>

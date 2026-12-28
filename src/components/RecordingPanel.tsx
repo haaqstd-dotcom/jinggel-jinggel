@@ -1,4 +1,5 @@
-import { Circle, Film, Play, Square, Sparkles, Pause, Trash2, Wand2 } from 'lucide-react';
+import { Sparkles } from './Deco';
+import { Circle, Film, Play, Square, Pause, Trash2, Wand2 } from 'lucide-react';
 import { AutoBouncePattern, RecordingResult } from '../types';
 
 interface RecordingPanelProps {

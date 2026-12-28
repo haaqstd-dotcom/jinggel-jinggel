@@ -1,5 +1,6 @@
+import { Sparkles } from './Deco';
 import { useRef, useState } from 'react';
-import { Upload, Image as ImageIcon, ShieldCheck, Sparkles, ClipboardPaste } from 'lucide-react';
+import { Upload, Image as ImageIcon, ShieldCheck, ClipboardPaste } from 'lucide-react';
 import { SAMPLE_IMAGES, SampleImage } from '../types';
 
 interface UploadPhotoProps {
@@ -117,7 +118,12 @@ export function UploadPhoto({
                 onClick={() => onSampleSelected(sample)}
               >
                 <div className="sample-thumb-wrap">
-                  <img src={sample.url} alt={sample.name} className="sample-thumb" />
+                  <img src={sample.url} alt={sample.name} className="sample-thumb deco-flower" />
+                  <img
+                    src={sample.url.replace('.svg', '-neraka.svg')}
+                    alt={sample.name}
+                    className="sample-thumb deco-skull"
+                  />
                 </div>
                 <span className="sample-name">{sample.name}</span>
                 <span className="sample-subtitle">{sample.subtitle}</span>

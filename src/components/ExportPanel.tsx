@@ -1,3 +1,4 @@
+import { Sparkles } from './Deco';
 import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
@@ -7,8 +8,7 @@ import {
   Info,
   Layers,
   Loader2,
-  Sparkles,
-} from 'lucide-react';
+  } from 'lucide-react';
 import { AspectRatio, ExportFormat, RecordingResult } from '../types';
 import {
   detectMediaSupport,
@@ -259,7 +259,7 @@ export function ExportPanel({
           step={5}
           value={quality}
           style={{
-            background: `linear-gradient(90deg, #ec4899 0%, #a855f7 ${((quality - 30) / 70) * 100}%, #efe4f7 ${((quality - 30) / 70) * 100}%)`,
+            background: `linear-gradient(90deg, var(--pink) 0%, var(--purple) ${((quality - 30) / 70) * 100}%, var(--border) ${((quality - 30) / 70) * 100}%)`,
           }}
           onChange={(e) => setQuality(Number(e.target.value))}
         />
